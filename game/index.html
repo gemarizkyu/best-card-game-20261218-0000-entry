@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a three-lane card battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBERFALL <span>DUEL</span></div>
+    <div id="turn-banner">Turn 1 · Your move</div>
+    <div class="top-actions">
+      <button id="btn-help" class="ghost-btn" title="How to play (H)">? How to play</button>
+      <button id="btn-sound" class="ghost-btn" title="Toggle sound (M)">♪ Sound on</button>
+      <button id="btn-restart" class="ghost-btn" title="New duel (R)">↻ New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section class="hero-row" id="foe-row">
+      <div class="hero foe" id="foe-hero"></div>
+      <div class="hand foe-hand" id="foe-hand"></div>
+      <div class="deck-pile" id="foe-deck"></div>
+    </section>
+
+    <section class="board" id="foe-board"></section>
+
+    <div id="midline">
+      <div id="element-wheel" title="Element advantage: Ember burns Thorn, Thorn grounds Storm, Storm shocks Tide, Tide douses Ember. Advantaged hits deal +2.">
+        <span class="el ember">▲ Ember</span><span class="beats">›</span>
+        <span class="el thorn">✿ Thorn</span><span class="beats">›</span>
+        <span class="el storm">ϟ Storm</span><span class="beats">›</span>
+        <span class="el tide">≈ Tide</span><span class="beats">›</span>
+        <span class="el ember">▲</span>
+        <span class="wheel-note">advantaged hit +2</span>
+      </div>
+      <div id="log" aria-live="polite"></div>
+      <button id="btn-end" title="End turn (Space)">END TURN ▸</button>
+    </div>
+
+    <section class="board" id="you-board"></section>
+
+    <section class="hero-row" id="you-row">
+      <div class="hero you" id="you-hero"></div>
+      <div class="hand you-hand" id="you-hand"></div>
+      <div class="deck-pile" id="you-deck"></div>
+    </section>
+  </main>
+
+  <div id="overlay"></div>
+  <div id="fx-layer"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
